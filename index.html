@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ráfaga en vivo · DevFest Bogotá 2026</title>
+<meta name="description" content="Workshop: un equipo de agentes Gemini trabajando en paralelo dentro de Google Workspace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  :root {
+    --bg: #F6F5F0; --surface: #FFFFFF; --ink: #14213D; --soft: #4A5568;
+    --line: #DDD9CE; --accent: #2563D9; --accent-ink: #F7F9FF; --hero: #0F1B2D;
+    --hero-ink: #F2F1EC; --hero-soft: #B8C4D6; --ok: #1E7F4F; --code: #0B1422;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0B1422; --surface: #14233A; --ink: #EEF2F8; --soft: #AEBBCD;
+      --line: #263A57; --accent: #6FA3FF; --accent-ink: #0B1422; --hero: #0F1B2D; --code: #060C16; }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 Inter, Arial, sans-serif; }
+  h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; line-height: 1.15; }
+  a { color: var(--accent); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  header { background: var(--hero); color: var(--hero-ink); padding: 56px 0 48px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #8AB6FF; }
+  header h1 { font-size: clamp(48px, 12vw, 88px); margin: 12px 0 16px; }
+  header p { color: var(--hero-soft); font-size: 19px; max-width: 640px; }
+  .actions { display: grid; gap: 12px; margin-top: 32px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .actions { grid-template-columns: repeat(3, 1fr); } }
+  .btn { display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px;
+    min-height: 52px; padding: 12px 16px; border-radius: 12px; font-weight: 600; text-decoration: none;
+    border: 2px solid #3A5277; color: var(--hero-ink); background: transparent; cursor: pointer; font-size: 16px; font-family: inherit; }
+  .btn.primary { background: #2563D9; border-color: #2563D9; color: #F7F9FF; }
+  .btn[aria-disabled="true"] { opacity: .6; cursor: default; }
+  main section { padding: 48px 0 8px; }
+  h2 { font-size: 30px; margin-bottom: 16px; }
+  .lead { color: var(--soft); margin-bottom: 24px; }
+  ol.steps { list-style: none; padding: 0; counter-reset: s; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 16px 16px 16px 64px; position: relative; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 14px; width: 34px; height: 34px;
+    border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 17px/34px 'Space Grotesk', Arial, sans-serif; text-align: center; }
+  ol.steps b { display: block; }
+  .muted { color: var(--soft); font-size: 15px; }
+  .cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .card h3 { font-size: 19px; margin-bottom: 6px; }
+  pre { background: var(--code); color: #E6EDF7; border-radius: 12px; padding: 16px; overflow-x: auto;
+    font: 14px/1.55 'JetBrains Mono', Consolas, monospace; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 8px; color: var(--soft); }
+  .codebar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .codebar .btn { color: var(--ink); border-color: var(--line); background: var(--surface); flex: 1 1 200px; }
+  .codebar .btn.primary { color: #F7F9FF; background: #2563D9; border-color: #2563D9; }
+  .toast { margin-top: 10px; color: var(--ok); font-weight: 600; min-height: 1.6em; }
+  footer { margin-top: 56px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="eyebrow">DevFest Bogotá 2026 · Workshop</p>
+  <h1>⚡ Ráfaga</h1>
+  <p>Construye en vivo un equipo de agentes Gemini que trabajan en paralelo dentro de Google Workspace.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://sheets.new" target="_blank" rel="noopener">📄 Crear mi hoja</a>
+    <a class="btn" href="https://aistudio.google.com" target="_blank" rel="noopener">🔑 Crear mi API key</a>
+    <a class="btn" href="https://github.com/anami283/Rafaga-envivo-devfest" target="_blank" rel="noopener">💻 Ver en GitHub</a>
+  </div>
+</div></header>
+<main class="wrap">
+  <section><h2>En cada paso</h2>
+    <p class="lead">En tu hoja: Extensiones → Apps Script → borra todo → pega → Ctrl + S → recarga la hoja. Usa el menú 🚀 Ráfaga.</p>
+    <p class="toast" id="toast" role="status"></p>
+    <ol class="steps">
+      <li><b>Un agente</b><span class="muted">Un agente clasifica una PQRS.</span>
+        <div class="codebar"><button class="btn primary" type="button" data-archivo="paso-1-un-agente/Codigo.gs">📋 Copiar paso 1</button>
+        <a class="btn" href="paso-1-un-agente/Codigo.gs" download>⬇️ Descargar</a></div></li>
+      <li><b>Cuatro en fila</b><span class="muted">Cuatro agentes, uno tras otro. Anota los segundos.</span>
+        <div class="codebar"><button class="btn primary" type="button" data-archivo="paso-2-cuatro-en-fila/Codigo.gs">📋 Copiar paso 2</button>
+        <a class="btn" href="paso-2-cuatro-en-fila/Codigo.gs" download>⬇️ Descargar</a></div></li>
+      <li><b>En paralelo</b><span class="muted">Los mismos cuatro, al mismo tiempo. Compara.</span>
+        <div class="codebar"><button class="btn primary" type="button" data-archivo="paso-3-en-paralelo/Codigo.gs">📋 Copiar paso 3</button>
+        <a class="btn" href="paso-3-en-paralelo/Codigo.gs" download>⬇️ Descargar</a></div></li>
+      <li><b>El redactor</b><span class="muted">Un quinto agente une todo. Prueba el ataque.</span>
+        <div class="codebar"><button class="btn primary" type="button" data-archivo="paso-4-redactor/Codigo.gs">📋 Copiar paso 4</button>
+        <a class="btn" href="paso-4-redactor/Codigo.gs" download>⬇️ Descargar</a></div></li>
+      <li><b>Sistema completo</b><span class="muted">Formulario, QR, tablero y carrera.</span>
+        <div class="codebar"><button class="btn primary" type="button" data-archivo="paso-5-completo/Codigo.gs">📋 Copiar paso 5</button>
+        <a class="btn" href="paso-5-completo/Codigo.gs" download>⬇️ Descargar</a></div></li>
+    </ol>
+  </section>
+  <section><h2>Si algo falla</h2>
+    <details><summary>No aparece el menú</summary><p>Guarda en Apps Script y recarga la hoja.</p></details>
+    <details><summary>“Google no verificó esta app”</summary><p>Configuración avanzada → Ir a (nombre del proyecto) → Permitir.</p></details>
+    <details><summary>HTTP 400, 401 o 403</summary><p>Vuelve a guardar la clave completa.</p></details>
+    <details><summary>HTTP 429</summary><p>Límite de la clave gratuita. Espera un minuto.</p></details>
+    <details><summary>HTTP 404</summary><p>Menú → Ver modelos disponibles y cambia el nombre en CONFIG.</p></details>
+    <details><summary>Sin respuesta de Gemini</summary><p>El servicio está demorado. Espera y repite.</p></details>
+    <details><summary>Cuenta de trabajo o universidad bloqueada</summary><p>El administrador puede tener bloqueado Apps Script o AI Studio. Usa otra cuenta o trabaja en pareja.</p></details>
+  </section>
+</main>
+<footer><div class="wrap">
+  <p><b>Ana Milena Alonso Cantor</b> · Consultora empresarial | Facilitadora de Adopción de IA</p>
+  <p><a href="https://amacconsultoria.com">AMAC Consultoría Integral</a> · <a href="https://www.linkedin.com/in/ana-milena-alonso-cantor-iafacil/">LinkedIn</a> · <a href="https://www.youtube.com/@anamilenaalonsocantor">YouTube</a></p>
+  <p style="margin-top:8px;">Demo educativa con datos ficticios. No es asesoría jurídica. Licencia MIT.</p>
+</div></footer>
+<script>
+  // Se descargan al cargar la página para que copiar funcione al primer clic.
+  const codigos = {};
+  const toast = document.getElementById('toast');
+  document.querySelectorAll('[data-archivo]').forEach(btn => {
+    const ruta = btn.dataset.archivo;
+    const pedir = () => fetch(ruta).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); });
+    pedir().then(t => codigos[ruta] = t).catch(() => {});
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codigos[ruta] || await pedir());
+        btn.textContent = '✅ Copiado';
+        toast.textContent = '✅ Código copiado. Pégalo en Apps Script.';
+      } catch (err) {
+        btn.textContent = 'No se pudo: usa Descargar';
+      }
+    });
+  });
+</script>
+</body>
+</html>
