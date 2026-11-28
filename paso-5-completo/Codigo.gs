@@ -901,9 +901,10 @@ function construirTablero_(ss, urlFormulario) {
       'COUNTIF(Carrera!B2:B,"Paralelo")),"—")'],
     ['Aceleración', '=IFERROR(ROUND(B8/B9,1)&" veces más rápido","—")']
   ];
+  const sep = separador_(t);
   filas.forEach(function (f, i) {
     t.getRange(4 + i, 1).setValue(f[0]).setFontSize(14);
-    t.getRange(4 + i, 2).setFormula(f[1]).setFontSize(18).setFontWeight('bold');
+    t.getRange(4 + i, 2).setFormula(conSeparador_(f[1], sep)).setFontSize(18).setFontWeight('bold');
   });
   t.setColumnWidth(1, 330);
   t.setColumnWidth(2, 260);
@@ -944,6 +945,23 @@ function mostrarQRDe_(propiedad, titulo) {
     '<p style="font-size:14px;word-break:break-all">' + url + '</p></div>')
     .setWidth(600).setHeight(700);
   SpreadsheetApp.getUi().showModalDialog(html, 'Ráfaga');
+}
+
+/** En hojas con coma decimal (es-CO), los argumentos se separan con ";". Lo probamos en una celda. */
+function separador_(hoja) {
+  const celda = hoja.getRange('Z1');
+  celda.setFormula('=MAX(1,2)');
+  SpreadsheetApp.flush();
+  const sep = celda.getDisplayValue() === '2' ? ',' : ';';
+  celda.clearContent();
+  return sep;
+}
+
+/** Cambia las comas de la fórmula, sin tocar los textos entre comillas. */
+function conSeparador_(formula, sep) {
+  return formula.split('"').map(function (parte, i) {
+    return i % 2 ? parte : parte.split(',').join(sep);
+  }).join('"');
 }
 
 function abrirPregunta() {

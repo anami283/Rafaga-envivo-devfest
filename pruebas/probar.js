@@ -196,4 +196,15 @@ for (const [nombre, fallo] of Object.entries(escenarios)) {
   assert.strictEqual(e.hojas.Premio.d[0][1][0], "'", 'nombre sin fórmula');
 }
 
+// Fórmulas del tablero en hojas con coma decimal (es-CO).
+{
+  const e = cargar('paso-5-completo');
+  assert.strictEqual(e.run(`conSeparador_('=COUNTIF(A1:A,"a,b")', ';')`), '=COUNTIF(A1:A;"a,b")');
+  for (const [muestra, sep] of [['2', ','], ['1,2', ';']]) {
+    const hoja = { getRange: () => ({ setFormula() {}, getDisplayValue: () => muestra, clearContent() {} }) };
+    e.ctx.__h = hoja;
+    assert.strictEqual(e.run('separador_(__h)'), sep);
+  }
+}
+
 console.log('✅ Los 5 pasos pasaron todas las pruebas simuladas.');
