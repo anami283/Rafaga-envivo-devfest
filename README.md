@@ -19,6 +19,8 @@ Sin servidores y sin instalar nada: solo una hoja de cálculo de Google.
 
 Cada archivo está **completo**. Si te atrasas, copia el paso en el que va la sala y sigues.
 
+✏️ **Ejercicios:** [guía del participante](docs/GUIA-PARTICIPANTE.md)
+
 ## Cómo hacer cada paso
 
 1. Crea una hoja nueva en [sheets.new](https://sheets.new) (solo la primera vez).

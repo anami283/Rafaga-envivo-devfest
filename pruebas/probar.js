@@ -200,10 +200,12 @@ for (const [nombre, fallo] of Object.entries(escenarios)) {
 {
   const e = cargar('paso-5-completo');
   assert.strictEqual(e.run(`conSeparador_('=COUNTIF(A1:A,"a,b")', ';')`), '=COUNTIF(A1:A;"a,b")');
-  for (const [muestra, sep] of [['2', ','], ['1,2', ';']]) {
-    const hoja = { getRange: () => ({ setFormula() {}, getDisplayValue: () => muestra, clearContent() {} }) };
-    e.ctx.__h = hoja;
-    assert.strictEqual(e.run('separador_(__h)'), sep);
+  // Si la hoja rechaza las comas, la celda se reescribe con ";".
+  for (const [rechaza, esperado] of [[false, '=MAX(1,2)'], [true, '=MAX(1;2)']]) {
+    let f;
+    e.ctx.__c = { setFormula: x => { f = x; }, getDisplayValue: () => rechaza && f.includes(',') ? '#ERROR!' : '2' };
+    e.run("ponerFormula_(__c, '=MAX(1,2)')");
+    assert.strictEqual(f, esperado);
   }
 }
 

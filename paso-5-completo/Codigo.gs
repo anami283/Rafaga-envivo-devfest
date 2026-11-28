@@ -888,6 +888,8 @@ function construirTablero_(ss, urlFormulario) {
   t.getRange('A2').setValue('Agentes Gemini trabajando en paralelo dentro de Google Workspace')
     .setFontColor('#5f6368');
 
+  t.getRange('A3').setValue('Versión 3 del tablero').setFontColor('#9aa0a6');
+
   const filas = [
     ['PQRS recibidas', '=COUNTA(PQRS!A2:A)'],
     ['Procesadas', '=COUNTIF(Resultados!Q2:Q,"OK")'],
@@ -901,10 +903,11 @@ function construirTablero_(ss, urlFormulario) {
       'COUNTIF(Carrera!B2:B,"Paralelo")),"—")'],
     ['Aceleración', '=IFERROR(ROUND(B8/B9,1)&" veces más rápido","—")']
   ];
-  const sep = separador_(t);
   filas.forEach(function (f, i) {
     t.getRange(4 + i, 1).setValue(f[0]).setFontSize(14);
-    t.getRange(4 + i, 2).setFormula(conSeparador_(f[1], sep)).setFontSize(18).setFontWeight('bold');
+    const celda = t.getRange(4 + i, 2);
+    celda.setFontSize(18).setFontWeight('bold');
+    ponerFormula_(celda, f[1]);
   });
   t.setColumnWidth(1, 330);
   t.setColumnWidth(2, 260);
@@ -947,14 +950,14 @@ function mostrarQRDe_(propiedad, titulo) {
   SpreadsheetApp.getUi().showModalDialog(html, 'Ráfaga');
 }
 
-/** En hojas con coma decimal (es-CO), los argumentos se separan con ";". Lo probamos en una celda. */
-function separador_(hoja) {
-  const celda = hoja.getRange('Z1');
-  celda.setFormula('=MAX(1,2)');
+/** Las hojas en español separan con ";". Probamos cada celda y, si falla, la reescribimos. */
+function ponerFormula_(celda, formula) {
+  celda.setFormula(formula);
   SpreadsheetApp.flush();
-  const sep = celda.getDisplayValue() === '2' ? ',' : ';';
-  celda.clearContent();
-  return sep;
+  if (celda.getDisplayValue() === '#ERROR!') {
+    celda.setFormula(conSeparador_(formula, ';'));
+    SpreadsheetApp.flush();
+  }
 }
 
 /** Cambia las comas de la fórmula, sin tocar los textos entre comillas. */
